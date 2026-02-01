@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperMarket OS</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Market<span>Pro</span></h1>
+                    <p>Management OS</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="pos">
+                    <i class="fa-solid fa-cash-register"></i>
+                    <span>Point of Sale</span>
+                </button>
+                <button class="nav-item" data-tab="products">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>Inventory</span>
+                </button>
+                <button class="nav-item" data-tab="transactions">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Transactions</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="nav-item logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="page-title">
+                    <h2 id="page-header">Dashboard Overview</h2>
+                    <p id="current-date">Sunday, Oct 24</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <!-- Language Switcher -->
+                    <select id="lang-switcher" onchange="changeLanguage(this.value)"
+                        style="padding: 0.5rem; border-radius: 20px; border: 1px solid var(--border-color); cursor: pointer;">
+                        <option value="en">🇺🇸 English</option>
+                        <option value="fr">🇫🇷 Français</option>
+                        <option value="ar">🇩🇿 العربية</option>
+                    </select>
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Search system...">
+                    </div>
+                    <button class="icon-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff" alt="Admin">
+                        <div class="user-info">
+                            <h4>Admin</h4>
+                            <p>Superbox Store</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <div id="content-area" class="content-area">
+                <!-- Dashboard View (Default) -->
+                <div class="view-container fade-in active" id="view-dashboard">
+                    <div class="stats-grid">
+                        <div class="stat-card primary">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Sales</h3>
+                                <p class="value">$24,500</p>
+                                <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12% today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card secondary">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-bag-shopping"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Orders</h3>
+                                <p class="value">1,240</p>
+                                <span class="trend up"><i class="fa-solid fa-arrow-trend-up"></i> +5% today</span>
+                            </div>
+                        </div>
+                        <div class="stat-card accent">
+                            <div class="icon-box">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Customers</h3>
+                                <p class="value">845</p>
+                                <span class="trend down"><i class="fa-solid fa-arrow-trend-down"></i> -2% today</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Transactions Placeholder -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h3>Recent Activity</h3>
+                            <button class="btn-text">View All</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="modern-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#TRX-8854</td>
+                                        <td>Walk-in Customer</td>
+                                        <td>$125.50</td>
+                                        <td><span class="status-badge success">Completed</span></td>
+                                        <td>Just now</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#TRX-8853</td>
+                                        <td>Sarah Kone</td>
+                                        <td>$450.00</td>
+                                        <td><span class="status-badge success">Completed</span></td>
+                                        <td>10 mins ago</td>
+                                    </tr>
+                                    <tr>
+                                        <td>#TRX-8852</td>
+                                        <td>Ahmed Ali</td>
+                                        <td>$85.00</td>
+                                        <td><span class="status-badge warning">Pending</span></td>
+                                        <td>1 hr ago</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products View -->
+                <div class="view-container fade-in" id="view-products" style="display: none;">
+                    <div class="content-header">
+                        <h3>Inventory Management</h3>
+                        <button class="btn-primary" onclick="openProductModal()"><i class="fa-solid fa-plus"></i> Add
+                            Product</button>
+                    </div>
+                    <div class="table-container">
+                        <!-- Product Table will be injected here JS -->
+                        <div class="empty-state">
+                            <i class="fa-solid fa-box-open"></i>
+                            <p>Loading Products...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POS View -->
+                <div class="view-container fade-in" id="view-pos" style="display: none;">
+                    <div class="pos-layout">
+                        <div class="pos-products">
+                            <!-- New Barcode Scanner Input -->
+                            <div class="barcode-search-container" style="margin-bottom: 1rem;">
+                                <div class="search-box" style="width: 100%;">
+                                    <i class="fa-solid fa-barcode" style="left: 1rem;"></i>
+                                    <input type="text" id="pos-barcode-input" placeholder="Scan Barcode here..."
+                                        style="width: 100%; padding-left: 3rem; background: white; border: 2px solid var(--primary-color);">
+                                </div>
+                            </div>
+
+                            <div class="category-filters">
+                                <button class="filter-btn active">All</button>
+                                <button class="filter-btn">Drinks</button>
+                                <button class="filter-btn">Snacks</button>
+                                <button class="filter-btn">Fresh</button>
+                            </div>
+                            <div class="products-grid">
+                                <!-- Products injected here -->
+                            </div>
+                        </div>
+                        <div class="pos-cart">
+                            <div class="cart-header">
+                                <h3>Current Order</h3>
+                                <button class="btn-icon danger"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <div class="cart-items">
+                                <!-- Cart items -->
+                            </div>
+                            <div class="cart-footer">
+                                <div class="total-row">
+                                    <span>Subtotal</span>
+                                    <span>$0.00</span>
+                                </div>
+                                <div class="total-row final">
+                                    <span>Total</span>
+                                    <span class="total-amount">$0.00</span>
+                                </div>
+                                <button class="btn-checkout">
+                                    Pay Now <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Product</h3>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+                    <div class="form-group">
+                        <label>Barcode</label>
+                        <input type="text" id="product-barcode" required placeholder="Scan or type barcode" autofocus>
+                    </div>
+                    <div class="form-group">
+                        <label>Product Name</label>
+                        <input type="text" id="product-name" required placeholder="e.g. Cola 330ml">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="category">Category</label>
+                        <select id="product-category">
+                            <option value="Drinks" data-i18n="cat_drinks">Drinks</option>
+                            <option value="Snacks" data-i18n="cat_snacks">Snacks</option>
+                            <option value="Fresh" data-i18n="cat_fresh">Fresh</option>
+                            <option value="Household" data-i18n="cat_household">Household</option>
+                            <option value="Electronics" data-i18n="cat_electronics">Electronics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="unit">Unit</label>
+                            <select id="product-unit">
+                                <option value="pcs" data-i18n="unit_pcs">Piece (Pcs)</option>
+                                <option value="box" data-i18n="unit_box">Box</option>
+                                <option value="kg" data-i18n="unit_kg">Kilogram (Kg)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="expiry_date">Expiry Date</label>
+                            <input type="date" id="product-expiry">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label data-i18n="price">Price (DZD)</label>
+                            <input type="number" id="product-price" step="0.01" required placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Stock Qty</label>
+                            <input type="number" id="product-stock" required placeholder="0">
+                        </div>
+                    </div>
+                    <!-- Future: Image Upload/URL -->
+                    <div class="form-footer">
+                        <button type="button" class="btn-secondary" onclick="closeProductModal()">Cancel</button>
+                        <button type="submit" class="btn-primary">Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
